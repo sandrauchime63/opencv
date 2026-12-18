@@ -254,9 +254,48 @@ while 1:
 cv.destroyAllWindows()
 """
 
+"""
+live=cv.VideoCapture(0)
+if not live.isOpened():
+    print("couldn't open the camera")
 
+while 1:
+    ret, frame=live.read()
+    if not ret:
+        print('could not capture frame')
 
+    #cv.imshow('live', frame)
+    if ord('q')==cv.waitKey(1) & 0xFF:
+        break
+    toGray=cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+    ret, threshold=cv.threshold(toGray, 127, 255, 0)
+    contours, heirarchy=cv.findContours(threshold, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE)
+    for contour in contours:
+        area=cv.contourArea(contour)
+        if area > 1000:
+            x, y, w, h=cv.boundingRect(contour)
+            cv.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 2)
+    #cv.drawContours(frame, contours, -1, (0, 255, 0), 2)
+    cv.imshow('rectangle', frame)
+live.release()
+cv.destroyAllWindows()
+"""
 
-
+"""
+to_hsv=cv.vtColor(img1, cv.COLOR_BGR2HSV)
+hist=cv.calchist([to_hsv], [0,1], None, [180, 256], [0, 180, 0, 256])
+plt.imshow(hist, interpolation='nearest', aspect='auto')
+plt.title("2D Hue-Saturation Histogram")
+plt.xlabel("Saturation (0–255)")
+plt.ylabel("Hue (0–179)")
+plt.colorbar(label="Pixel Count")
+plt.show()
+"""
+"""
+cropped_plate = img1[500:900, 400:2900]
+cv.imshow("name", cropped_plate)
+cv.waitKey(0)
+cv.destroyAllWindows
+"""
 
 
